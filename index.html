@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ads Walla Deewar — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #ffffff; color: #1a1a1a; overflow-x: hidden; }
+
+    :root {
+      --yellow: #FFC907;
+      --dark:   #1A1A1A;
+      --green:  #1B6B35;
+      --red:    #B5152B;
+      --white:  #FFFFFF;
+      --cream:  #F5F0E8;
+      --muted:  #6B6B6B;
+    }
+
+    /* ======================================
+       NAVBAR
+    ====================================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 999;
+      background: var(--dark);
+      border-bottom: 3px solid var(--yellow);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px; height: 70px;
+    }
+    .brand { display: flex; flex-direction: column; cursor: pointer; line-height: 1; }
+    .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 4px;
+      display: flex; gap: 8px;
+    }
+    .brand-name .w1 { color: #fff; }
+    .brand-name .w2 { color: var(--yellow); }
+    .brand-sub {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.58rem; letter-spacing: 7px; color: var(--red);
+      text-transform: uppercase; margin-top: 2px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .brand-sub::before, .brand-sub::after {
+      content: ''; display: inline-block;
+      width: 16px; height: 1.5px; background: var(--red);
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links li a {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links li a:hover, .nav-links li a.active { color: var(--yellow); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-ghost {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      padding: 8px 18px; border-radius: 2px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+    .btn-yellow {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--dark); background: var(--yellow); border: none;
+      padding: 10px 22px; border-radius: 2px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-yellow:hover { background: #FFD84D; }
+
+    /* ======================================
+       TICKER
+    ====================================== */
+    .ticker-wrap { background: var(--red); overflow: hidden; padding: 9px 0; }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: runTicker 35s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: #fff; white-space: nowrap;
+      padding: 0 40px; display: flex; align-items: center; gap: 12px;
+    }
+    .tdot { width: 5px; height: 5px; background: var(--yellow); border-radius: 50%; flex-shrink: 0; }
+    @keyframes runTicker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ======================================
+       HERO
+    ====================================== */
+    .hero {
+      background: var(--yellow);
+      min-height: 91vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-wm {
+      position: absolute; font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw; color: rgba(0,0,0,0.04);
+      right: -2vw; bottom: -3vw; line-height: 0.85;
+      letter-spacing: -5px; pointer-events: none; user-select: none;
+    }
+    .hero-container {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1300px; margin: 0 auto;
+      padding: 80px 60px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--dark); color: var(--yellow);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 2px; margin-bottom: 26px;
+      animation: fadeUp 0.6s both;
+    }
+    .hero-badge::before {
+      content: ''; width: 8px; height: 8px;
+      background: var(--red); border-radius: 50%; animation: blink 1.5s infinite;
+    }
+    .hero-h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 9rem);
+      color: var(--dark); line-height: 0.88; letter-spacing: 2px;
+      margin-bottom: 28px; animation: fadeUp 0.6s 0.1s both;
+    }
+    .hero-h1 .clr-g { color: var(--green); }
+    .hero-h1 .clr-r { color: var(--red); }
+    .hero-para {
+      font-size: 1.05rem; font-weight: 500;
+      color: rgba(26,26,26,0.72); max-width: 480px;
+      line-height: 1.75; margin-bottom: 38px;
+      animation: fadeUp 0.6s 0.2s both;
+    }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s both; }
+    .hbtn-dark {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px;
+      background: var(--dark); color: var(--yellow); border: none;
+      padding: 16px 36px; border-radius: 2px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hbtn-dark:hover { background: var(--green); }
+    .hbtn-outline {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px;
+      background: transparent; color: var(--dark);
+      border: 2.5px solid var(--dark);
+      padding: 16px 36px; border-radius: 2px; cursor: pointer; transition: all 0.2s;
+    }
+    .hbtn-outline:hover { background: var(--dark); color: var(--yellow); }
+
+    /* Earn Card */
+    .earn-card {
+      background: var(--dark); border-radius: 4px; padding: 36px 32px;
+      position: relative; overflow: hidden;
+      box-shadow: 12px 12px 0 rgba(0,0,0,0.15);
+      animation: fadeUp 0.6s 0.2s both;
+    }
+    .earn-card::after {
+      content: '₹'; position: absolute;
+      font-family: 'Bebas Neue', sans-serif; font-size: 12rem;
+      color: rgba(255,255,255,0.03); right: -10px; bottom: -30px;
+      pointer-events: none; line-height: 1;
+    }
+    .earn-tag {
+      display: inline-block;
+      background: rgba(255,201,7,0.12); color: var(--yellow);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 2px; margin-bottom: 18px;
+    }
+    .earn-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.85rem; color: #fff; letter-spacing: 2px; margin-bottom: 4px; }
+    .earn-sub { font-size: 0.8rem; color: rgba(255,255,255,0.38); margin-bottom: 24px; }
+    .earn-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .earn-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07);
+      padding: 12px 16px; border-radius: 3px;
+    }
+    .er-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+    .er-amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; color: var(--yellow); letter-spacing: 1px; }
+    .er-amount small { font-family: 'Barlow', sans-serif; font-size: 0.72rem; color: rgba(255,201,7,0.5); }
+    .earn-input {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      color: #fff; font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+      padding: 12px 14px; border-radius: 3px; outline: none; margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .earn-input:focus { border-color: var(--yellow); }
+    .earn-input::placeholder { color: rgba(255,255,255,0.22); }
+    .earn-btn {
+      width: 100%; background: var(--yellow); color: var(--dark); border: none;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px;
+      padding: 14px; border-radius: 3px; cursor: pointer; transition: background 0.2s;
+    }
+    .earn-btn:hover { background: #FFD84D; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ======================================
+       STATS BAR
+    ====================================== */
+    .stats-bar { background: var(--dark); display: flex; justify-content: center; }
+    .stat-box {
+      flex: 1; max-width: 240px; text-align: center;
+      padding: 38px 30px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-number {
+      display: block; font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--yellow); letter-spacing: 2px; line-height: 1;
+    }
+    .stat-label {
+      display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.38); margin-top: 6px;
+    }
+
+    /* ======================================
+       SECTION GENERIC
+    ====================================== */
+    .section-wrap { max-width: 1300px; margin: 0 auto; padding: 100px 60px; }
+    .section-eyebrow {
+      display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+      color: var(--dark); letter-spacing: 2px; line-height: 0.95; margin-bottom: 14px;
+    }
+    .section-title .hl { color: var(--green); }
+    .section-desc { font-size: 0.98rem; color: var(--muted); max-width: 500px; line-height: 1.72; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ======================================
+       HOW IT WORKS
+    ====================================== */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 3px; margin-top: 56px;
+    }
+    .step-card {
+      background: var(--cream); padding: 38px 30px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .step-card:hover { background: var(--yellow); transform: translateY(-6px); }
+    .step-bg-num {
+      position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem;
+      color: rgba(0,0,0,0.05); right: 10px; top: -12px; line-height: 1; pointer-events: none;
+    }
+    .step-icon-box {
+      width: 50px; height: 50px; background: var(--dark); border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 18px; transition: background 0.3s;
+    }
+    .step-card:hover .step-icon-box { background: var(--green); }
+    .step-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--dark); margin-bottom: 10px;
+    }
+    .step-text { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+    /* ======================================
+       TWO PANEL CTA
+    ====================================== */
+    .two-panel { display: grid; grid-template-columns: 1fr 1fr; }
+    .panel-box {
+      background: var(--dark); padding: 72px 60px;
+      position: relative; overflow: hidden;
+    }
+    .panel-box:first-child { border-right: 3px solid rgba(255,255,255,0.07); }
+    .panel-box .glow {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      top: -100px; right: -80px; pointer-events: none; opacity: 0.06;
+    }
+    .panel-box .glow-g { background: var(--green); }
+    .panel-box .glow-r { background: var(--red); }
+    .panel-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.66rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--yellow); display: block; margin-bottom: 14px;
+    }
+    .panel-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem;
+      color: #fff; letter-spacing: 2px; line-height: 0.95; margin-bottom: 14px;
+    }
+    .panel-body {
+      font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.72;
+      max-width: 380px; margin-bottom: 30px;
+    }
+    .btn-green {
+      font-family: 'Bebas Neue', sans-serif; font-size: 0.98rem; letter-spacing: 3px;
+      background: var(--green); color: #fff; border: none;
+      padding: 14px 30px; border-radius: 2px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-green:hover { background: #24943e; }
+    .btn-red {
+      font-family: 'Bebas Neue', sans-serif; font-size: 0.98rem; letter-spacing: 3px;
+      background: var(--red); color: #fff; border: none;
+      padding: 14px 30px; border-radius: 2px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-red:hover { background: #d41830; }
+
+    /* ======================================
+       LISTINGS
+    ====================================== */
+    .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+    .listing-card {
+      border: 2px solid rgba(0,0,0,0.08); border-radius: 4px; overflow: hidden; cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .listing-card:hover { border-color: var(--yellow); transform: translateY(-6px); box-shadow: 0 18px 44px rgba(0,0,0,0.1); }
+    .listing-thumb {
+      height: 185px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative;
+    }
+    .thumb-dk { background: linear-gradient(135deg,#1a1a1a,#2d2d2d); }
+    .thumb-gn { background: linear-gradient(135deg,#1B6B35,#24943e); }
+    .thumb-rd { background: linear-gradient(135deg,#B5152B,#d41830); }
+    .listing-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--yellow); color: var(--dark);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px;
+    }
+    .listing-body { padding: 22px 20px; }
+    .listing-loc {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .listing-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.08rem; color: var(--dark); margin-bottom: 12px;
+    }
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tag-pill {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--cream); color: var(--muted); padding: 4px 10px; border-radius: 2px;
+    }
+    .listing-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.07);
+    }
+    .listing-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--green); letter-spacing: 1px; }
+    .listing-price span { font-family: 'Barlow', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .btn-book {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--dark); color: var(--yellow); border: none;
+      padding: 8px 16px; border-radius: 2px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-book:hover { background: var(--green); }
+    .center-wrap { text-align: center; margin-top: 40px; }
+    .btn-view-all {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 4px;
+      background: transparent; color: var(--dark); border: 2.5px solid var(--dark);
+      padding: 14px 40px; border-radius: 2px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-view-all:hover { background: var(--dark); color: var(--yellow); }
+
+    /* ======================================
+       TESTIMONIALS
+    ====================================== */
+    .testi-wrap { background: var(--cream); padding: 100px 0; }
+    .testi-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 52px; }
+    .testi-card {
+      background: #fff; padding: 32px 28px; border-radius: 4px;
+      border: 1.5px solid rgba(0,0,0,0.06); position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+    .testi-card::before {
+      content: '"'; position: absolute; font-family: 'Bebas Neue', sans-serif;
+      font-size: 9rem; color: rgba(0,0,0,0.03); right: 8px; top: -12px; line-height: 1;
+    }
+    .testi-stars { color: var(--yellow); font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-quote { font-size: 0.88rem; line-height: 1.72; color: rgba(26,26,26,0.72); font-style: italic; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--yellow); flex-shrink: 0;
+    }
+    .testi-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.88rem; color: var(--dark); }
+    .testi-role { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* ======================================
+       BRANDS
+    ====================================== */
+    .brands-section { padding: 65px 60px; max-width: 1300px; margin: 0 auto; text-align: center; }
+    .brands-heading {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 32px;
+    }
+    .brands-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .brand-item {
+      padding: 16px 34px; font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem; letter-spacing: 3px; color: rgba(0,0,0,0.17);
+      border-right: 1px solid rgba(0,0,0,0.07); cursor: default; transition: color 0.2s;
+    }
+    .brand-item:last-child { border-right: none; }
+    .brand-item:hover { color: var(--dark); }
+
+    /* ======================================
+       FAQ
+    ====================================== */
+    .faq-section { background: var(--dark); padding: 100px 60px; }
+    .faq-inner { max-width: 860px; margin: 0 auto; }
+    .faq-inner .section-title { color: #fff; }
+    .faq-inner .section-title .hl { color: var(--yellow); }
+    .faq-inner .section-desc { color: rgba(255,255,255,0.42); }
+    .faq-list { margin-top: 50px; display: flex; flex-direction: column; gap: 2px; }
+    .faq-item { border: 1px solid rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: rgba(255,255,255,0.04); border: none;
+      color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: background 0.2s; text-align: left;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.07); }
+    .faq-q.open { background: rgba(255,201,7,0.08); color: var(--yellow); }
+    .faq-icon { font-size: 1.2rem; transition: transform 0.3s; flex-shrink: 0; margin-left: 14px; }
+    .faq-q.open .faq-icon { transform: rotate(45deg); }
+    .faq-ans {
+      max-height: 0; overflow: hidden; background: rgba(255,255,255,0.02);
+      transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .faq-ans.open { max-height: 200px; }
+    .faq-ans-inner { padding: 16px 24px 20px; font-size: 0.87rem; color: rgba(255,255,255,0.48); line-height: 1.75; }
+
+    /* ======================================
+       CTA BANNER
+    ====================================== */
+    .cta-banner {
+      background: var(--yellow); padding: 90px 60px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: 'DEEWAR'; position: absolute;
+      font-family: 'Bebas Neue', sans-serif; font-size: 28vw;
+      color: rgba(0,0,0,0.04);
+      left: 50%; top: 50%; transform: translate(-50%,-50%);
+      pointer-events: none; white-space: nowrap; letter-spacing: -4px;
+    }
+    .cta-banner > * { position: relative; z-index: 1; }
+    .cta-eyebrow {
+      display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 14px;
+    }
+    .cta-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 7.5rem);
+      color: var(--dark); letter-spacing: 2px; line-height: 0.9; margin-bottom: 22px;
+    }
+    .cta-headline .hl { color: var(--green); }
+    .cta-para { font-size: 1.02rem; color: rgba(26,26,26,0.68); line-height: 1.72; max-width: 540px; margin: 0 auto 40px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-dk {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px;
+      background: var(--dark); color: var(--yellow); border: none;
+      padding: 18px 44px; border-radius: 2px; cursor: pointer; transition: background 0.2s;
+    }
+    .cta-btn-dk:hover { background: var(--green); }
+    .cta-btn-ol {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px;
+      background: transparent; color: var(--dark); border: 2.5px solid var(--dark);
+      padding: 18px 44px; border-radius: 2px; cursor: pointer; transition: all 0.2s;
+    }
+    .cta-btn-ol:hover { background: var(--dark); color: var(--yellow); }
+
+    /* ======================================
+       FOOTER
+    ====================================== */
+    .footer { background: #111; padding: 64px 60px 28px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 260px 1fr 1fr 1fr;
+      gap: 52px; max-width: 1300px; margin: 0 auto 50px;
+    }
+    .footer-brand-name {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 3px;
+      display: flex; gap: 7px;
+    }
+    .footer-brand-name .w1 { color: #fff; }
+    .footer-brand-name .w2 { color: var(--yellow); }
+    .footer-brand-sub {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.56rem; letter-spacing: 7px; color: var(--red);
+      text-transform: uppercase; margin-top: 3px;
+    }
+    .footer-about { font-size: 0.8rem; color: rgba(255,255,255,0.3); line-height: 1.72; margin-top: 14px; }
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-contact { font-size: 0.82rem; color: rgba(255,255,255,0.28); line-height: 2; margin-top: 20px; }
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.76rem; color: rgba(255,255,255,0.25);
+    }
+    .footer-made {
+      background: var(--yellow); color: var(--dark);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 0.64rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 2px;
+    }
+
+    /* ======================================
+       RESPONSIVE
+    ====================================== */
+    @media (max-width: 1080px) {
+      .hero-container { grid-template-columns: 1fr; padding: 60px 40px; }
+      .earn-card { max-width: 480px; }
+      .steps-grid { grid-template-columns: repeat(2,1fr); }
+      .listings-grid { grid-template-columns: repeat(2,1fr); }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 0 20px; }
+      .nav-links { display: none; }
+      .two-panel { grid-template-columns: 1fr; }
+      .listings-grid, .testi-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat-box { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 24px; }
+      .section-wrap, .testi-inner, .brands-section,
+      .faq-section, .cta-banner, .footer { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-name"><span class="w1">ADS</span><span class="w2">WALLA</span></div>
+      <div class="brand-sub">Deewar</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#listings">Listings</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="window.location='ads-walla-deewar.html'">Login</button>
+      <button class="btn-yellow">Register Free</button>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="tdot"></span>500+ Active Wall Listings</span>
+      <span class="ticker-item"><span class="tdot"></span>Bihar's #1 Wall Ad Platform</span>
+      <span class="ticker-item"><span class="tdot"></span>Earn ₹2,000–₹15,000 / Month</span>
+      <span class="ticker-item"><span class="tdot"></span>120+ Brands &amp; Advertisers</span>
+      <span class="ticker-item"><span class="tdot"></span>Free Wall Registration</span>
+      <span class="ticker-item"><span class="tdot"></span>Nawada · Patna · Gaya · Nalanda</span>
+      <span class="ticker-item"><span class="tdot"></span>500+ Active Wall Listings</span>
+      <span class="ticker-item"><span class="tdot"></span>Bihar's #1 Wall Ad Platform</span>
+      <span class="ticker-item"><span class="tdot"></span>Earn ₹2,000–₹15,000 / Month</span>
+      <span class="ticker-item"><span class="tdot"></span>120+ Brands &amp; Advertisers</span>
+      <span class="ticker-item"><span class="tdot"></span>Free Wall Registration</span>
+      <span class="ticker-item"><span class="tdot"></span>Nawada · Patna · Gaya · Nalanda</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-wm">DEEWAR</div>
+    <div class="hero-container">
+      <div>
+        <div class="hero-badge">Bihar's Wall Ad Network</div>
+        <h1 class="hero-h1">
+          TURN YOUR<br>
+          <span class="clr-g">WALL INTO</span><br>
+          <span class="clr-r">INCOME.</span>
+        </h1>
+        <p class="hero-para">Connect your idle wall with brands seeking hyperlocal reach. Ads Walla Deewar bridges wall owners and advertisers across Bihar — effortlessly and profitably.</p>
+        <div class="hero-buttons">
+          <button class="hbtn-dark">🧱 List Your Wall</button>
+          <button class="hbtn-outline">Find a Wall</button>
+        </div>
+      </div>
+
+      <div class="earn-card">
+        <div class="earn-tag">Earning Calculator</div>
+        <div class="earn-title">HOW MUCH CAN YOU EARN?</div>
+        <div class="earn-sub">Based on wall size &amp; location in Bihar</div>
+        <div class="earn-rows">
+          <div class="earn-row">
+            <span class="er-label">🏘️ Village / Rural Area</span>
+            <span class="er-amount">₹2,500 <small>/mo</small></span>
+          </div>
+          <div class="earn-row">
+            <span class="er-label">🏙️ Town / District HQ</span>
+            <span class="er-amount">₹6,500 <small>/mo</small></span>
+          </div>
+          <div class="earn-row">
+            <span class="er-label">🌆 City / Highway</span>
+            <span class="er-amount">₹15,000 <small>/mo</small></span>
+          </div>
+        </div>
+        <input class="earn-input" id="locationInput" type="text" placeholder="Your location (e.g. Nawada, Gaya…)" />
+        <button class="earn-btn" id="calcBtn">GET MY ESTIMATE →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-box reveal">
+      <span class="stat-number" data-target="500" data-suffix="+">0+</span>
+      <span class="stat-label">Wall Owners</span>
+    </div>
+    <div class="stat-box reveal" style="transition-delay:.1s">
+      <span class="stat-number" data-target="120" data-suffix="+">0+</span>
+      <span class="stat-label">Advertisers</span>
+    </div>
+    <div class="stat-box reveal" style="transition-delay:.2s">
+      <span class="stat-number" data-target="28" data-suffix="+">0+</span>
+      <span class="stat-label">Districts Covered</span>
+    </div>
+    <div class="stat-box reveal" style="transition-delay:.3s">
+      <span class="stat-number" data-target="92" data-suffix="%">0%</span>
+      <span class="stat-label">Satisfaction Rate</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how-it-works" class="section-wrap">
+    <span class="section-eyebrow reveal">How It Works</span>
+    <h2 class="section-title reveal">SIMPLE. <span class="hl">FAST.</span> PROFITABLE.</h2>
+    <p class="section-desc reveal">From registration to earning — the entire process takes less than 48 hours.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-bg-num">01</div>
+        <div class="step-icon-box">🧱</div>
+        <div class="step-name">Register Your Wall</div>
+        <p class="step-text">Sign up for free and list your wall with photos, dimensions, and location details. It takes just 5 minutes.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.1s">
+        <div class="step-bg-num">02</div>
+        <div class="step-icon-box">✅</div>
+        <div class="step-name">Get Verified</div>
+        <p class="step-text">Our team reviews and verifies your listing within 24 hours to ensure quality and authenticity.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.2s">
+        <div class="step-bg-num">03</div>
+        <div class="step-icon-box">🤝</div>
+        <div class="step-name">Match With Brands</div>
+        <p class="step-text">Advertisers browse your listing and send booking requests. Accept or decline at your convenience.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.3s">
+        <div class="step-bg-num">04</div>
+        <div class="step-icon-box">💰</div>
+        <div class="step-name">Earn Every Month</div>
+        <p class="step-text">Once the ad goes up, receive payment directly to your bank account every month. Zero hassle.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO PANEL CTA -->
+  <div class="two-panel">
+    <div class="panel-box reveal">
+      <div class="glow glow-g"></div>
+      <span class="panel-eyebrow">For Wall Owners</span>
+      <div class="panel-title">OWN A WALL?<br>OWN AN INCOME.</div>
+      <p class="panel-body">Turn your boundary wall, shop wall, or home exterior into a monthly income stream. Brands are searching for walls like yours right now.</p>
+      <button class="btn-green">Register My Wall →</button>
+    </div>
+    <div class="panel-box reveal" style="transition-delay:.15s">
+      <div class="glow glow-r"></div>
+      <span class="panel-eyebrow">For Advertisers</span>
+      <div class="panel-title">REACH LOCAL.<br>WIN LOCAL.</div>
+      <p class="panel-body">Advertise on walls in exact localities you want to target. Hyperlocal. High-visibility. Affordable rates across all of Bihar.</p>
+      <button class="btn-red">Find Walls to Advertise →</button>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div id="listings" class="section-wrap">
+    <span class="section-eyebrow reveal">Latest Listings</span>
+    <h2 class="section-title reveal">AVAILABLE <span class="hl">WALLS</span> NEAR YOU</h2>
+    <p class="section-desc reveal">Browse verified wall spaces ready for your brand campaign across Bihar.</p>
+    <div class="listings-grid">
+      <div class="listing-card reveal">
+        <div class="listing-thumb thumb-dk">🧱<span class="listing-badge">Available</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">📍 Nawada, Bihar</div>
+          <div class="listing-name">Main Market Road — East Facing Wall</div>
+          <div class="tag-row">
+            <span class="tag-pill">20 × 12 ft</span>
+            <span class="tag-pill">High Traffic</span>
+            <span class="tag-pill">Road Facing</span>
+          </div>
+          <div class="listing-footer">
+            <div class="listing-price">₹4,500 <span>/ month</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card reveal" style="transition-delay:.1s">
+        <div class="listing-thumb thumb-gn">🏗️<span class="listing-badge">Available</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">📍 Gaya, Bihar</div>
+          <div class="listing-name">NH-82 Highway — North Boundary Wall</div>
+          <div class="tag-row">
+            <span class="tag-pill">30 × 15 ft</span>
+            <span class="tag-pill">Highway</span>
+            <span class="tag-pill">Premium</span>
+          </div>
+          <div class="listing-footer">
+            <div class="listing-price">₹12,000 <span>/ month</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card reveal" style="transition-delay:.2s">
+        <div class="listing-thumb thumb-rd">🏠<span class="listing-badge">Available</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">📍 Nalanda, Bihar</div>
+          <div class="listing-name">Rajgir Chowk — Shop Front Wall</div>
+          <div class="tag-row">
+            <span class="tag-pill">15 × 10 ft</span>
+            <span class="tag-pill">Busy Chowk</span>
+            <span class="tag-pill">Lit Area</span>
+          </div>
+          <div class="listing-footer">
+            <div class="listing-price">₹3,200 <span>/ month</span></div>
+            <button class="btn-book">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="center-wrap reveal">
+      <button class="btn-view-all">VIEW ALL LISTINGS →</button>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testi-wrap">
+    <div class="testi-inner">
+      <span class="section-eyebrow reveal">Success Stories</span>
+      <h2 class="section-title reveal">WALLS THAT <span class="hl">SPEAK</span> MONEY</h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"My shop boundary wall was just sitting idle. Now I earn ₹5,000 every month without doing anything extra. Ads Walla Deewar changed everything."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RK</div>
+            <div>
+              <div class="testi-name">Rajesh Kumar</div>
+              <div class="testi-role">Wall Owner — Nawada</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.1s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"As a local business owner, I found hyper-targeted walls near my store's catchment area. Walk-ins increased noticeably within just one month."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--green)">SP</div>
+            <div>
+              <div class="testi-name">Sunita Prasad</div>
+              <div class="testi-role">Advertiser — Gaya</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:.2s">
+          <div class="testi-stars">★★★★☆</div>
+          <p class="testi-quote">"Registration was simple and the team was very responsive. Within 3 days my wall was listed and within 2 weeks I had my first booking confirmed."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--red)">AM</div>
+            <div>
+              <div class="testi-name">Anil Mahato</div>
+              <div class="testi-role">Wall Owner — Patna Rural</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS -->
+  <div class="brands-section reveal">
+    <div class="brands-heading">Trusted by brands and businesses across Bihar</div>
+    <div class="brands-row">
+      <div class="brand-item">PATNA BAZAR</div>
+      <div class="brand-item">BIHAR SWEETS</div>
+      <div class="brand-item">GANGA AUTO</div>
+      <div class="brand-item">NALANDA EDU</div>
+      <div class="brand-item">MAGADH PHARMA</div>
+      <div class="brand-item">MITHILA SILKS</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" class="faq-section">
+    <div class="faq-inner">
+      <span class="section-eyebrow reveal" style="color:var(--yellow)">FAQs</span>
+      <h2 class="section-title reveal">COMMON <span class="hl">QUESTIONS</span></h2>
+      <p class="section-desc reveal">Everything you need to know about listing or booking walls.</p>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is wall registration really free?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">
+            <div class="faq-ans-inner">Yes! Registering your wall is completely free. We only earn a small commission when your wall is successfully booked by an advertiser. No upfront cost, no hidden fees.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.05s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How is the payment processed?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">
+            <div class="faq-ans-inner">Payments are sent directly to your bank account or UPI ID every month. Once an advertiser confirms a booking, you receive payment at the start of each rental period.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.1s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What type of walls qualify for listing?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">
+            <div class="faq-ans-inner">Any plastered wall visible from a road, market, or public space qualifies — home boundary walls, shop fronts, warehouse walls, compound walls. Minimum size: 10 × 8 ft.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.15s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I cancel a booking if I change my mind?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">
+            <div class="faq-ans-inner">Yes. You can cancel up to 7 days before the campaign start date with no penalty. Cancellations after that may involve a small fee as per our policy.</div>
+          </div>
+        </div>
+        <div class="faq-item reveal" style="transition-delay:.2s">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Who paints and removes the ads?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-ans">
+            <div class="faq-ans-inner">The advertiser or our partner team handles all painting and removal at no cost to you. After the campaign ends the wall is restored to its original plain condition.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <span class="cta-eyebrow reveal">Ready to Start?</span>
+    <h2 class="cta-headline reveal">YOUR WALL IS<br><span class="hl">WAITING.</span></h2>
+    <p class="cta-para reveal">Join 500+ wall owners already earning passive income every month. Registration is free and takes under 5 minutes.</p>
+    <div class="cta-buttons reveal">
+      <button class="cta-btn-dk">🧱 Register My Wall Free</button>
+      <button class="cta-btn-ol">📞 Talk to Our Team</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name"><span class="w1">ADS</span><span class="w2">WALLA</span></div>
+        <div class="footer-brand-sub">Deewar</div>
+        <p class="footer-about">Bihar's first dedicated wall advertising marketplace — connecting wall owners with brands since 2025.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">For Wall Owners</div>
+        <div class="footer-links">
+          <a href="#">Register Your Wall</a>
+          <a href="#">How It Works</a>
+          <a href="#">Earning Calculator</a>
+          <a href="#">Wall Requirements</a>
+          <a href="#">Owner Dashboard</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">For Advertisers</div>
+        <div class="footer-links">
+          <a href="#">Browse Listings</a>
+          <a href="#">Campaign Planning</a>
+          <a href="#">Book a Wall</a>
+          <a href="#">Pricing Guide</a>
+          <a href="#">Advertiser Login</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+        <div class="footer-contact">
+          📍 Nardiganj, Nawada, Bihar<br>
+          📞 +91 XXXXX XXXXX<br>
+          ✉️ hello@adswalladewar.in
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Ads Walla Deewar. All rights reserved.</span>
+      <span class="footer-made">Made in Bihar 🙏</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll Reveal
+    var ro = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+
+    // Counter Animation
+    var co = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var target = parseInt(el.dataset.target, 10);
+        var suffix = el.dataset.suffix || '+';
+        var current = 0;
+        var inc = target / 60;
+        var t = setInterval(function() {
+          current += inc;
+          if (current >= target) { current = target; clearInterval(t); }
+          el.textContent = Math.floor(current) + suffix;
+        }, 22);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number[data-target]').forEach(function(el) { co.observe(el); });
+
+    // FAQ
+    function toggleFaq(btn) {
+      var ans = btn.nextElementSibling;
+      var wasOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-q.open').forEach(function(b) {
+        b.classList.remove('open');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if (!wasOpen) { btn.classList.add('open'); ans.classList.add('open'); }
+    }
+
+    // Calculator
+    document.getElementById('calcBtn').addEventListener('click', function() {
+      var val = document.getElementById('locationInput').value.trim();
+      if (!val) { document.getElementById('locationInput').focus(); return; }
+      var btn = this;
+      btn.textContent = 'CALCULATING…';
+      btn.style.opacity = '0.7';
+      setTimeout(function() {
+        btn.textContent = '✓ CHECK YOUR WHATSAPP!';
+        btn.style.opacity = '1';
+        setTimeout(function() { btn.textContent = 'GET MY ESTIMATE →'; }, 3000);
+      }, 1400);
+    });
+  </script>
+
+</body>
+</html>
